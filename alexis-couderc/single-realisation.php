@@ -39,10 +39,15 @@ while ( have_posts() ) :
 				<div class="realisation__captures">
 					<?php
 					if ( $capture ) {
-						echo wp_get_attachment_image( $capture, 'capture-grande', false, array(
+						echo wp_get_attachment_image(
+							$capture,
+							'capture-grande',
+							false,
+							array(
 								'class' => 'realisation__capture',
 								'sizes' => '(min-width: 48rem) 44rem, 92vw',
-							) );
+							)
+						);
 					}
 					if ( $mobile ) {
 						echo wp_get_attachment_image( $mobile, 'capture-mobile', false, array( 'class' => 'realisation__capture realisation__capture--mobile' ) );

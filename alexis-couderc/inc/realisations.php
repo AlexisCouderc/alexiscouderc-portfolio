@@ -34,7 +34,7 @@ add_action(
 				'menu_position' => 5,
 				'show_in_rest'  => true, // Éditeur de blocs pour la page détail.
 				'supports'      => array( 'title', 'editor', 'page-attributes', 'revisions' ),
-				'rewrite'         => array(
+				'rewrite'       => array(
 					'slug'       => 'realisations',
 					'with_front' => false,
 				),

@@ -22,5 +22,14 @@
       <property name="prefixes" type="array" value="couderc,COUDERC"/>
     </properties>
   </rule>
+  <!--
+    Les gabarits (front-page.php, template-parts/…) sont inclus par WordPress à
+    l'intérieur d'une fonction (load_template) : leurs variables sont locales, pas
+    globales. La règle reste active pour le code de inc/.
+  -->
+  <rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+    <exclude-pattern>alexis-couderc/[^/]+\.php$</exclude-pattern>
+    <exclude-pattern>alexis-couderc/template-parts/*</exclude-pattern>
+  </rule>
   <rule ref="PHPCompatibilityWP"/>
 </ruleset>
