@@ -1,13 +1,23 @@
-// Frise verticale : un trait, une pastille orange par expérience.
+// Frise verticale : un trait anthracite, une pièce carrée de couleur par expérience.
 .frise {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-left: 2px solid rgb(45 59 77 / 0.15);
+  border-left: var(--trait);
 
   &__etape {
+    --pastille: var(--bleu);
+
     position: relative;
-    padding: 0 0 2.25rem 1.75rem;
+    padding: 0 0 2.25rem 1.9rem;
+
+    &:nth-child(3n + 2) {
+      --pastille: var(--rouge);
+    }
+
+    &:nth-child(3n + 3) {
+      --pastille: var(--jaune);
+    }
 
     &:last-child {
       padding-bottom: 0;
@@ -16,30 +26,34 @@
     &::before {
       content: '';
       position: absolute;
-      left: -0.45rem;
-      top: 0.35rem;
-      width: 0.8rem;
-      height: 0.8rem;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 0 4px var(--creme);
+      left: calc(-0.5rem - 1.5px);
+      top: 0.3rem;
+      width: 1rem;
+      height: 1rem;
+      background: var(--pastille);
+      border: var(--trait-fin);
     }
   }
 
   &__dates {
     margin: 0 0 0.2rem;
-    font-size: 0.85rem;
+    font-family: var(--police-titre);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--gris);
   }
 
   &__entreprise {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
 
   &__poste {
     margin: 0.15rem 0 0;
     font-weight: 600;
+    color: var(--bleu);
   }
 
   &__description {

@@ -8,40 +8,39 @@
 
   &--petites .etiquette {
     font-size: 0.8rem;
-    padding: 0.2rem 0.6rem;
+    padding: 0.15rem 0.5rem;
   }
 }
 
+// Une compétence = une petite pièce détachée.
 .etiquette {
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
   background: #fff;
-  border: 1px solid rgb(45 59 77 / 0.15);
+  border: var(--trait-fin);
   font-size: var(--wp--preset--font-size--petit);
   line-height: 1.3;
 }
 
-// Rôle sur une réalisation : la couleur aide, le texte dit tout (RGAA 3.1).
+// Rôle sur une réalisation : la couleur de la plaque aide, le texte dit tout (RGAA 3.1).
 .role {
   display: inline-block;
   align-self: flex-start; // Ne s'étire pas dans la carte (colonne flex).
   margin: 0;
-  padding: 0.2rem 0.65rem;
-  border-radius: 0.35rem;
+  padding: 0.2rem 0.6rem;
   font-family: var(--police-titre);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--bleu);
   color: #fff;
 
   &--front {
-    background: var(--bleu-clair);
+    background: var(--rouge);
   }
 
   &--accessibilite {
-    background: var(--orange);
-    color: var(--bleu);
+    background: var(--jaune);
+    color: var(--anthracite);
   }
 }

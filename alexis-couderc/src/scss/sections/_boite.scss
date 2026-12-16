@@ -1,0 +1,238 @@
+@use '../variables' as *;
+
+// En-tête de l'accueil : la boîte du kit, vue de face.
+// Mobile : tranche en bandeau au-dessus, photo et fiche en dessous.
+// Bureau : tranche verticale à gauche, face au centre, côté à droite.
+.boite {
+  padding-block: clamp(1.25rem, 4vw, 2.5rem) var(--espace-section);
+  background: var(--plastique);
+
+  &__cadre {
+    display: grid;
+    background: #fff;
+    border: var(--trait);
+
+    @include des($bp-bureau) {
+      grid-template-columns: 6rem 1fr minmax(18rem, 22rem);
+    }
+  }
+
+  &__tranche {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bleu);
+    border-bottom: 6px solid var(--jaune);
+    color: #fff;
+
+    @include des($bp-bureau) {
+      flex-direction: column;
+      padding: 1.5rem 0.75rem;
+      border-bottom: 0;
+      border-right: 6px solid var(--jaune);
+    }
+  }
+
+  &__grade {
+    padding: 0.3rem 0.55rem;
+    background: var(--rouge);
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+
+    @include des($bp-bureau) {
+      font-size: 1.75rem;
+    }
+  }
+
+  // Sur mobile, le modèle est déjà dans le bandeau juste en dessous : pas de doublon.
+  &__tranche-texte {
+    display: none;
+    font-family: var(--police-titre);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    @include des($bp-bureau) {
+      display: block;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      font-size: 1.1rem;
+    }
+  }
+
+  &__face {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(6rem, 12vw, 8rem);
+
+    > :not(.boite__plaques) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__bandeau {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--police-titre);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    li {
+      padding-block: 0.2rem;
+    }
+
+    li:first-child {
+      padding-inline: 0.6rem;
+      background: var(--anthracite);
+      color: #fff;
+    }
+  }
+
+  &__titre {
+    margin: 0.5em 0 0.4em;
+    color: var(--bleu);
+    font-size: clamp(3rem, 9vw, 7.25rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  &__metier {
+    display: block;
+    margin-top: 0.4em;
+    color: var(--rouge);
+    font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  &__accroche {
+    max-width: 34rem;
+    margin: 0 0 2rem;
+    font-size: var(--wp--preset--font-size--grand);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  // Plaques de blindage découpées en biais, dans le coin bas : pur décor.
+  &__plaques {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(70%, 30rem);
+    height: clamp(4rem, 9vw, 5.5rem);
+    pointer-events: none;
+
+    i {
+      position: absolute;
+      bottom: 0;
+      height: 100%;
+    }
+
+    i:nth-child(1) {
+      right: 0;
+      width: 62%;
+      background: var(--bleu);
+      clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    i:nth-child(2) {
+      right: 52%;
+      width: 26%;
+      height: 55%;
+      background: var(--rouge);
+      clip-path: polygon(30% 0, 100% 0, 75% 100%, 0 100%);
+    }
+
+    i:nth-child(3) {
+      right: 72%;
+      width: 14%;
+      height: 55%;
+      background: var(--jaune);
+      clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%);
+    }
+  }
+
+  &__cote {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    border-top: var(--trait);
+
+    @include des($bp-tablette) {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+
+    @include des($bp-bureau) {
+      grid-template-columns: none;
+      grid-template-rows: 1fr auto;
+      border-top: 0;
+      border-left: var(--trait);
+    }
+  }
+
+  &__photo {
+    min-height: 16rem;
+    border-bottom: 8px solid var(--jaune);
+    background: var(--plastique);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    object-position: 50% 30%;
+
+    @include des($bp-bureau) {
+      max-height: none;
+    }
+  }
+
+  &__fiche {
+    margin: 0;
+    padding: 0.75rem 1.25rem 1rem;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.55rem;
+      border-top: var(--trait-fin);
+
+      &:first-child {
+        border-top: 0;
+      }
+    }
+
+    dt {
+      font-family: var(--police-titre);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      text-align: right;
+    }
+  }
+}

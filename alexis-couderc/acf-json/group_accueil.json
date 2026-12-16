@@ -105,6 +105,91 @@
             "mime_types": "pdf"
         },
         {
+            "key": "field_accueil_grade",
+            "label": "Badge de la tranche",
+            "name": "grade",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Deux ou trois lettres, sur la tranche bleue de la boîte.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 25,
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 4,
+            "default_value": "FS"
+        },
+        {
+            "key": "field_accueil_bandeau",
+            "label": "Bandeau de la boîte",
+            "name": "bandeau",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Morceaux séparés par « · ». Le premier est mis en valeur.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 75,
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Grade full stack · Échelle 1:1 · Modèle AC-2019"
+        },
+        {
+            "key": "field_accueil_fiche",
+            "label": "Fiche de la boîte",
+            "name": "fiche",
+            "aria_label": "",
+            "type": "repeater",
+            "instructions": "Quelques lignes courtes sous la photo. Ex. : Sites livrés / 18.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Ajouter une ligne",
+            "min": 0,
+            "max": 5,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_accueil_fiche_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 40,
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_fiche_valeur",
+                    "label": "Valeur",
+                    "name": "valeur",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 60,
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        },
+        {
             "key": "field_accueil_onglet_profil",
             "label": "Profil",
             "name": "",
@@ -566,5 +651,5 @@
     "active": true,
     "description": "Tous les textes de la page d’accueil.",
     "show_in_rest": 0,
-    "modified": 1797454983
+    "modified": 1797459407
 }

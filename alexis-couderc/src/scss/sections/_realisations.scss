@@ -1,5 +1,8 @@
 @use '../variables' as *;
 
+// Chaque réalisation est un kit monté : pièce blanche à contour anthracite, numéro de
+// référence dans le coin, plaque de couleur en haut selon le rôle (bleu : complet,
+// rouge : front, jaune : accessibilité).
 .grille-realisations {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
@@ -7,23 +10,52 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: kit;
 }
 
 .carte {
   display: flex;
+  counter-increment: kit;
 
   &__inner {
+    --plaque: var(--bleu);
+
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     background: #fff;
-    border-radius: var(--rayon);
-    box-shadow: var(--ombre);
-    overflow: hidden;
-    transition: transform 0.25s;
+    border: var(--trait);
+    border-top: 8px solid var(--plaque);
+    transition: border-color 0.15s;
+
+    &:has(.role--front) {
+      --plaque: var(--rouge);
+    }
+
+    &:has(.role--accessibilite) {
+      --plaque: var(--jaune);
+    }
+
+    // Référence de la pièce : décorative, cachée aux lecteurs d'écran.
+    &::before {
+      content: counter(kit, decimal-leading-zero) / '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 1;
+      padding: 0.15rem 0.5rem;
+      background: var(--anthracite);
+      color: #fff;
+      font-family: var(--police-titre);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
 
     &:hover {
-      transform: translateY(-3px);
+      border-left-color: var(--bleu);
+      border-right-color: var(--bleu);
+      border-bottom-color: var(--bleu);
     }
   }
 
@@ -32,12 +64,7 @@
     width: 100%;
     object-fit: cover;
     object-position: top;
-    border-bottom: 1px solid rgb(45 59 77 / 0.08);
-  }
-
-  // Site refait depuis : pas de capture trompeuse, un liseré orange à la place.
-  &--sans-capture &__inner {
-    border-top: 4px solid var(--orange);
+    border-bottom: var(--trait-fin);
   }
 
   &__corps {
@@ -53,18 +80,23 @@
     flex-wrap: wrap;
     gap: 0.25rem 0.75rem;
     margin: 0;
-    font-size: 0.85rem;
+    font-family: var(--police-titre);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--gris);
 
     span + span::before {
-      content: '·';
+      content: '·' / '';
       margin-right: 0.75rem;
     }
   }
 
   &__titre {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    font-weight: 800;
 
     a {
       text-decoration: none;
@@ -95,6 +127,9 @@
 .realisation {
   &__titre {
     font-size: var(--wp--preset--font-size--geant);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--bleu);
   }
 
   &__fiche {
@@ -102,8 +137,8 @@
     gap: 0.75rem 2rem;
     margin: 0 0 2.5rem;
     padding: 1.25rem 1.5rem;
-    background: var(--creme);
-    border-radius: var(--rayon);
+    background: var(--plastique);
+    border: var(--trait);
 
     @include des($bp-tablette) {
       grid-template-columns: repeat(2, 1fr);
@@ -111,11 +146,10 @@
 
     dt {
       font-family: var(--police-titre);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--gris);
+      letter-spacing: 0.08em;
     }
 
     dd {
@@ -131,8 +165,7 @@
   }
 
   &__capture {
-    border-radius: var(--rayon);
-    box-shadow: var(--ombre);
+    border: var(--trait);
     min-width: 0;
 
     &--mobile {

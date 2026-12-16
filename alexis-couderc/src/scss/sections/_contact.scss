@@ -1,20 +1,36 @@
+// Contact : la dernière plaque, bleue, comme le dos de la boîte.
 .section--contact {
-  text-align: center;
+  background: var(--bleu);
+  color: #fff;
 
-  .section__titre::after {
-    left: 50%;
-    translate: -50% 0;
+  .section__titre::before {
+    background: var(--jaune);
+    color: var(--anthracite);
   }
 
-  .section__intro {
-    margin-inline: auto;
+  :focus-visible {
+    outline-color: var(--jaune);
+  }
+
+  .bouton {
+    border-color: #fff;
+  }
+
+  .bouton--contour {
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+
+    &:hover {
+      background: #fff;
+      color: var(--bleu);
+    }
   }
 }
 
 .contact {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 1rem;
   margin: 0;
   padding: 0;

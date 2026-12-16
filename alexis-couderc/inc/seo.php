@@ -85,7 +85,7 @@ add_action(
 			printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $image ) );
 		}
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
-		echo '<meta name="theme-color" content="#2d3b4d">' . "\n";
+		echo '<meta name="theme-color" content="#1f4ea8">' . "\n";
 	},
 	1
 );

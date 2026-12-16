@@ -9,40 +9,50 @@
   }
 }
 
+// Les sections de l'accueil se suivent comme les étapes d'une notice : 01, 02…
+main {
+  counter-reset: etape;
+}
+
 .section {
   padding-block: var(--espace-section);
 
   &__titre {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
     font-size: var(--wp--preset--font-size--titre);
-    position: relative;
-    padding-bottom: 0.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
+    counter-increment: etape;
 
-    // Petit trait orange sous les titres de section.
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 3rem;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--orange);
+    // Numéro d'étape décoratif : le texte alternatif vide le cache aux lecteurs d'écran.
+    &::before {
+      content: counter(etape, decimal-leading-zero) / '';
+      flex-shrink: 0;
+      align-self: center;
+      padding: 0.15em 0.4em;
+      background: var(--anthracite);
+      color: #fff;
+      font-size: 0.55em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
   }
 
   &__intro {
     max-width: 44rem;
-    color: var(--gris);
     font-size: var(--wp--preset--font-size--grand);
     margin-block: 0 2.5rem;
   }
 }
 
-// Une section sur deux sur fond crème, pour rythmer la page longue.
+// Une section sur deux en gris plastique, pour rythmer la page longue.
 .section--realisations,
 .section--parcours {
-  background: var(--creme);
+  background: var(--plastique);
+  border-block: var(--trait);
 }
 
 .texte-riche {
@@ -56,7 +66,7 @@
   }
 
   a {
-    color: var(--orange-texte);
+    color: var(--bleu);
   }
 }
 

@@ -1,8 +1,10 @@
 @use '../variables' as *;
 
+// Chaque catégorie est une grappe de pièces : cadre gris, étiquette jaune « A », « B »…
 .grille-competences {
   display: grid;
-  gap: 2rem;
+  gap: 2.25rem 1.5rem;
+  counter-reset: grappe;
 
   @include des($bp-tablette) {
     grid-template-columns: repeat(2, 1fr);
@@ -13,10 +15,33 @@
   }
 }
 
-.competence__titre {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--gris);
-  margin-bottom: 0.9rem;
+.competence {
+  position: relative;
+  padding: 1.6rem 1.25rem 1.25rem;
+  border: 6px solid var(--plastique);
+  outline: var(--trait-fin);
+  outline-offset: -6px; // Arête intérieure du cadre.
+  counter-increment: grappe;
+
+  &__titre {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    position: absolute;
+    top: -0.95rem;
+    left: 0.9rem;
+    margin: 0;
+    padding-right: 0.6rem;
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+
+    &::before {
+      content: counter(grappe, upper-alpha) / '';
+      padding: 0.15rem 0.5rem;
+      background: var(--jaune);
+      color: var(--anthracite);
+      font-weight: 900;
+    }
+  }
 }

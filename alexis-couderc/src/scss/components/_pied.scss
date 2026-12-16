@@ -1,5 +1,6 @@
 .pied-site {
-  background: var(--bleu);
+  background: var(--anthracite);
+  border-top: 6px solid var(--jaune);
   color: #fff;
   padding-block: 2rem;
   font-size: var(--wp--preset--font-size--petit);
@@ -24,10 +25,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: #ffd2b5;
 
     .icone {
-      color: var(--orange);
+      color: var(--jaune);
     }
   }
 
@@ -41,6 +41,6 @@
   }
 
   :focus-visible {
-    outline-color: var(--orange);
+    outline-color: var(--jaune);
   }
 }

@@ -1,36 +1,42 @@
+// Boutons : des plaques à angles vifs, avec une arête plus sombre en bas.
 .bouton {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem; // 44 px : cible tactile minimale.
-  padding: 0.7rem 1.35rem;
-  border: 2px solid var(--orange);
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--bleu); // Contraste bleu sur orange : 5,3:1.
+  padding: 0.75rem 1.35rem;
+  border: 2px solid var(--rouge);
+  background: var(--rouge);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.22);
+  color: #fff; // Blanc sur rouge : 5,7:1.
   font-family: var(--police-titre);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 0.95rem;
   text-decoration: none;
   transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
+    background-color 0.15s,
+    box-shadow 0.15s;
 
   &:hover {
-    background: #ffa56b;
-    border-color: #ffa56b;
+    background: #a91b24;
+    border-color: #a91b24;
     text-decoration: none;
-    transform: translateY(-1px);
+  }
+
+  // Enfoncé : l'arête disparaît, comme une pièce qu'on clipse.
+  &:active {
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.22);
   }
 
   &--contour {
-    background: transparent;
-    border-color: currentColor;
+    background: #fff;
+    border-color: var(--anthracite);
+    box-shadow: inset 0 -4px 0 var(--plastique);
+    color: var(--anthracite);
 
     &:hover {
-      background: var(--bleu);
-      border-color: var(--bleu);
+      background: var(--anthracite);
+      border-color: var(--anthracite);
       color: #fff;
     }
   }
@@ -42,10 +48,11 @@
 }
 
 .lien-fleche {
-  font-weight: 600;
-  color: var(--orange-texte);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  color: var(--bleu);
 
   &::after {
-    content: ' →';
+    content: ' →' / '';
   }
 }

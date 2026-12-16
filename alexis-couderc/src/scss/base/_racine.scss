@@ -1,17 +1,19 @@
 // Raccourcis vers les variables générées par theme.json : un seul endroit pour les couleurs.
+// Univers : boîte de kit de maquette. Plastique blanc, plaques bleues, rouges et jaunes,
+// articulations anthracite. Le jaune ne porte jamais de texte sur fond blanc (contraste).
 :root {
-  --bleu: var(--wp--preset--color--bleu, #2d3b4d);
-  --bleu-clair: var(--wp--preset--color--bleu-clair, #4a5d75);
-  --orange: var(--wp--preset--color--orange, #ff914d);
-  --orange-texte: var(--wp--preset--color--orange-texte, #b34e0f);
-  --creme: var(--wp--preset--color--creme, #faf7f3);
+  --bleu: var(--wp--preset--color--bleu, #1f4ea8);
+  --rouge: var(--wp--preset--color--rouge, #c8202a);
+  --jaune: var(--wp--preset--color--jaune, #f2c230);
+  --anthracite: var(--wp--preset--color--anthracite, #2b2d31);
+  --plastique: var(--wp--preset--color--gris-plastique, #eceef2);
   --gris: var(--wp--preset--color--gris, #5b6470);
   --police-titre: var(--wp--preset--font-family--montserrat, system-ui, sans-serif);
   --police-texte: var(--wp--preset--font-family--questrial, system-ui, sans-serif);
-  --rayon: 0.75rem;
-  --ombre: 0 1px 2px rgb(45 59 77 / 0.06), 0 8px 24px rgb(45 59 77 / 0.08);
+  --trait: 3px solid var(--anthracite); // Contour des « pièces ».
+  --trait-fin: 1.5px solid var(--anthracite);
   --espace-section: clamp(3.5rem, 9vw, 6.5rem);
-  --focus: 3px solid var(--orange-texte);
+  --focus: 3px solid var(--bleu);
 
   scroll-behavior: smooth;
   scroll-padding-top: 5rem; // Les ancres ne passent pas sous l'en-tête collant.
@@ -40,7 +42,7 @@
 body {
   margin: 0;
   font-family: var(--police-texte);
-  color: var(--bleu);
+  color: var(--anthracite);
   background: #fff;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -71,7 +73,7 @@ a {
   text-underline-offset: 0.2em;
 
   &:hover {
-    text-decoration-color: var(--orange);
+    text-decoration-color: var(--rouge);
     text-decoration-thickness: 2px;
   }
 }
@@ -80,7 +82,6 @@ a {
 :focus-visible {
   outline: var(--focus);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 main:focus {

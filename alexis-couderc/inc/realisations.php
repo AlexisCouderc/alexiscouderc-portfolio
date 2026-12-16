@@ -62,12 +62,14 @@ add_action(
 );
 
 /**
- * Réalisations triées par ordre manuel (attribut « Ordre »), puis par année.
+ * Réalisations de la plus récente à la plus ancienne (champ « Année »).
+ *
+ * À année égale, l'attribut « Ordre » départage. Sans année, en fin de liste.
  *
  * @return WP_Post[]
  */
 function couderc_realisations(): array {
-	return get_posts(
+	$realisations = get_posts(
 		array(
 			'post_type'      => 'realisation',
 			'posts_per_page' => 50,
@@ -78,6 +80,21 @@ function couderc_realisations(): array {
 			'no_found_rows'  => true,
 		)
 	);
+
+	// Tri en PHP : une requête sur le champ exclurait les réalisations sans année.
+	usort(
+		$realisations,
+		function ( WP_Post $a, WP_Post $b ): int {
+			$annee_a = (int) get_post_meta( $a->ID, 'annee', true );
+			$annee_b = (int) get_post_meta( $b->ID, 'annee', true );
+			if ( $annee_a !== $annee_b ) {
+				return $annee_b <=> $annee_a;
+			}
+			return $a->menu_order <=> $b->menu_order;
+		}
+	);
+
+	return $realisations;
 }
 
 /**
