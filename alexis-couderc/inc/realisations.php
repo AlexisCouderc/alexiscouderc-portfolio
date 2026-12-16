@@ -16,7 +16,7 @@ add_action(
 		register_post_type(
 			'realisation',
 			array(
-				'labels'          => array(
+				'labels'        => array(
 					'name'               => __( 'Réalisations', 'alexis-couderc' ),
 					'singular_name'      => __( 'Réalisation', 'alexis-couderc' ),
 					'add_new'            => __( 'Ajouter', 'alexis-couderc' ),
@@ -28,12 +28,12 @@ add_action(
 					'not_found'          => __( 'Aucune réalisation.', 'alexis-couderc' ),
 					'not_found_in_trash' => __( 'Aucune réalisation dans la corbeille.', 'alexis-couderc' ),
 				),
-				'public'          => true,
-				'has_archive'     => false, // La liste est sur l'accueil (#realisations).
-				'menu_icon'       => 'dashicons-portfolio',
-				'menu_position'   => 5,
-				'show_in_rest'    => true, // Éditeur de blocs pour la page détail.
-				'supports'        => array( 'title', 'editor', 'page-attributes', 'revisions' ),
+				'public'        => true,
+				'has_archive'   => false, // La liste est sur l'accueil (#realisations).
+				'menu_icon'     => 'dashicons-portfolio',
+				'menu_position' => 5,
+				'show_in_rest'  => true, // Éditeur de blocs pour la page détail.
+				'supports'      => array( 'title', 'editor', 'page-attributes', 'revisions' ),
 				'rewrite'         => array(
 					'slug'       => 'realisations',
 					'with_front' => false,
@@ -66,7 +66,7 @@ add_action(
  *
  * @return WP_Post[]
  */
-function ac_realisations(): array {
+function couderc_realisations(): array {
 	return get_posts(
 		array(
 			'post_type'      => 'realisation',
@@ -85,7 +85,7 @@ function ac_realisations(): array {
  *
  * @return array<string, string>
  */
-function ac_roles(): array {
+function couderc_roles(): array {
 	return array(
 		'complet'       => __( 'Développement complet', 'alexis-couderc' ),
 		'front'         => __( 'Développement front-end', 'alexis-couderc' ),
@@ -107,10 +107,10 @@ add_action(
 	'manage_realisation_posts_custom_column',
 	function ( string $colonne, int $post_id ) {
 		if ( 'annee' === $colonne ) {
-			echo esc_html( (string) ac_champ( 'annee', $post_id ) );
+			echo esc_html( (string) couderc_champ( 'annee', $post_id ) );
 		}
 		if ( 'role' === $colonne ) {
-			echo esc_html( ac_roles()[ ac_champ( 'role', $post_id ) ] ?? '' );
+			echo esc_html( couderc_roles()[ couderc_champ( 'role', $post_id ) ] ?? '' );
 		}
 	},
 	10,

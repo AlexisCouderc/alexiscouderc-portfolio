@@ -19,7 +19,7 @@
   </rule>
   <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
     <properties>
-      <property name="prefixes" type="array" value="ac,AC"/>
+      <property name="prefixes" type="array" value="couderc,COUDERC"/>
     </properties>
   </rule>
   <rule ref="PHPCompatibilityWP"/>

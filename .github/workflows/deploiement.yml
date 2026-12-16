@@ -5,6 +5,8 @@
 # Seul le dossier du thème compilé est envoyé : WordPress, les extensions et
 # les médias sont gérés sur le serveur. Secrets à créer dans chaque environnement
 # GitHub (Settings > Environments) : SSH_KEY, SSH_HOST, SSH_USER, SSH_KNOWN_HOSTS, THEME_PATH.
+# Le déploiement ne part que si la variable de dépôt DEPLOIEMENT_ACTIF vaut « true »
+# (Settings > Secrets and variables > Actions > Variables), une fois le serveur prêt.
 name: Déploiement
 
 on:
@@ -18,12 +20,13 @@ concurrency:
 
 jobs:
   deployer:
+    if: vars.DEPLOIEMENT_ACTIF == 'true'
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name == 'main' && 'production' || 'preproduction' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm

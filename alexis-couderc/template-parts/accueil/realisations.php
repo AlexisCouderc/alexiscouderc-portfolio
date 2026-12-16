@@ -7,14 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$realisations = ac_realisations();
+$realisations = couderc_realisations();
 ?>
 <section id="realisations" class="section section--realisations" aria-labelledby="realisations-titre">
 	<div class="conteneur">
-		<h2 id="realisations-titre" class="section__titre"><?php echo esc_html( (string) ac_accueil( 'titre_realisations' ) ); ?></h2>
+		<h2 id="realisations-titre" class="section__titre"><?php echo esc_html( (string) couderc_accueil( 'titre_realisations' ) ); ?></h2>
 
-		<?php if ( ac_accueil( 'intro_realisations' ) ) : ?>
-			<p class="section__intro"><?php echo esc_html( (string) ac_accueil( 'intro_realisations' ) ); ?></p>
+		<?php if ( couderc_accueil( 'intro_realisations' ) ) : ?>
+			<p class="section__intro"><?php echo esc_html( (string) couderc_accueil( 'intro_realisations' ) ); ?></p>
 		<?php endif; ?>
 
 		<?php if ( $realisations ) : ?>

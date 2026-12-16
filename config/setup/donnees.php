@@ -15,7 +15,7 @@ if ( ! function_exists( 'update_field' ) ) {
 /**
  * Crée une page si elle n'existe pas, renvoie son identifiant.
  */
-function ac_seed_page( string $titre, string $contenu = '' ): int {
+function couderc_seed_page( string $titre, string $contenu = '' ): int {
 	$page = get_page_by_path( sanitize_title( $titre ) );
 	if ( $page ) {
 		return $page->ID;
@@ -31,16 +31,16 @@ function ac_seed_page( string $titre, string $contenu = '' ): int {
 }
 
 // --- Pages -------------------------------------------------------------------
-$accueil = ac_seed_page( 'Accueil' );
+$accueil = couderc_seed_page( 'Accueil' );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $accueil );
 
-$mentions = ac_seed_page(
+$mentions = couderc_seed_page(
 	'Mentions légales',
 	"<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Éditeur du site</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>Alexis Couderc, Toulouse. Contact : voir la section Contact de l’accueil.</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Hébergement</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>À compléter : nom, adresse et téléphone de l’hébergeur.</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Données personnelles et cookies</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>Ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée personnelle.</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Réalisations présentées</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>Les sites présentés appartiennent à leurs propriétaires. Ils ont été réalisés au sein des agences et entreprises indiquées sur chaque fiche ; mon rôle y est précisé.</p>\n<!-- /wp:paragraph -->"
 );
 
-$accessibilite = ac_seed_page(
+$accessibilite = couderc_seed_page(
 	'Déclaration d’accessibilité',
 	"<!-- wp:paragraph -->\n<p>Alexis Couderc s’engage à rendre ce site accessible, conformément au Référentiel général d’amélioration de l’accessibilité (RGAA 4.1).</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">État de conformité</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>À compléter après l’audit : « partiellement conforme » tant qu’un audit complet n’a pas été mené.</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Vérifications réalisées</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>À compléter : contrastes, navigation au clavier, lecteur d’écran (NVDA + Firefox), Lighthouse, date des tests.</p>\n<!-- /wp:paragraph -->\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Retour d’information</h2>\n<!-- /wp:heading -->\n<!-- wp:paragraph -->\n<p>Si vous rencontrez un problème d’accès, écrivez-moi (adresse dans la section Contact de l’accueil).</p>\n<!-- /wp:paragraph -->"
 );

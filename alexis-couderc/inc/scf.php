@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
 
 add_filter(
 	'acf/settings/save_json',
-	fn() => AC_THEME_DIR . '/acf-json'
+	fn() => COUDERC_THEME_DIR . '/acf-json'
 );
 
 add_filter(
 	'acf/settings/load_json',
 	function ( array $chemins ) {
-		$chemins[] = AC_THEME_DIR . '/acf-json';
+		$chemins[] = COUDERC_THEME_DIR . '/acf-json';
 		return $chemins;
 	}
 );
@@ -41,7 +41,7 @@ add_filter(
  * @param int|bool $post_id Contenu ciblé (par défaut le contenu courant).
  * @return mixed
  */
-function ac_champ( string $nom, $post_id = false ) {
+function couderc_champ( string $nom, $post_id = false ) {
 	return function_exists( 'get_field' ) ? get_field( $nom, $post_id ) : null;
 }
 
@@ -51,8 +51,8 @@ function ac_champ( string $nom, $post_id = false ) {
  * @param string $nom Nom du champ.
  * @return mixed
  */
-function ac_accueil( string $nom ) {
-	return ac_champ( $nom, (int) get_option( 'page_on_front' ) );
+function couderc_accueil( string $nom ) {
+	return couderc_champ( $nom, (int) get_option( 'page_on_front' ) );
 }
 
 // Message dans l'admin si SCF n'est pas activé.

@@ -9,7 +9,7 @@ jobs:
   verifier:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -19,9 +19,10 @@ jobs:
       - name: Normes WordPress (PHPCS)
         run: |
           composer install --no-interaction --no-progress
-          vendor/bin/phpcs -q --report=checkstyle | cs2pr
+          # Rapport complet dans le journal, et annotations sur les fichiers.
+          vendor/bin/phpcs -q --report-full --report-checkstyle=phpcs-rapport.xml || (cs2pr phpcs-rapport.xml; exit 1)
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm

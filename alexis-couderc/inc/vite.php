@@ -16,11 +16,11 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array<string, array<string, mixed>>
  */
-function ac_vite_manifest(): array {
+function couderc_vite_manifest(): array {
 	static $manifest = null;
 
 	if ( null === $manifest ) {
-		$fichier  = AC_THEME_DIR . '/dist/.vite/manifest.json';
+		$fichier  = COUDERC_THEME_DIR . '/dist/.vite/manifest.json';
 		$manifest = is_readable( $fichier )
 			? (array) json_decode( (string) file_get_contents( $fichier ), true ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
 			: array();
@@ -35,8 +35,8 @@ function ac_vite_manifest(): array {
  * @param string $entree Chemin source déclaré dans vite.config.js (ex. src/js/main.js).
  * @param string $nom    Identifiant WordPress du fichier.
  */
-function ac_vite_enqueue( string $entree, string $nom ): void {
-	$manifest = ac_vite_manifest();
+function couderc_vite_enqueue( string $entree, string $nom ): void {
+	$manifest = couderc_vite_manifest();
 
 	if ( empty( $manifest[ $entree ] ) ) {
 		if ( current_user_can( 'manage_options' ) ) {
@@ -48,20 +48,21 @@ function ac_vite_enqueue( string $entree, string $nom ): void {
 	$fichier = $manifest[ $entree ];
 
 	foreach ( $fichier['css'] ?? array() as $index => $css ) {
-		wp_enqueue_style( "{$nom}-{$index}", AC_THEME_URI . '/dist/' . $css, array(), null );
+		// Pas de numéro de version : le nom du fichier contient déjà une empreinte.
+		wp_enqueue_style( "{$nom}-{$index}", COUDERC_THEME_URI . '/dist/' . $css, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
 
 	if ( str_ends_with( $fichier['file'], '.js' ) ) {
-		wp_enqueue_script_module( $nom, AC_THEME_URI . '/dist/' . $fichier['file'], array(), null );
+		wp_enqueue_script_module( $nom, COUDERC_THEME_URI . '/dist/' . $fichier['file'], array(), null );
 	} else {
-		wp_enqueue_style( $nom, AC_THEME_URI . '/dist/' . $fichier['file'], array(), null );
+		wp_enqueue_style( $nom, COUDERC_THEME_URI . '/dist/' . $fichier['file'], array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
 }
 
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		ac_vite_enqueue( 'src/js/main.js', 'ac-main' );
+		couderc_vite_enqueue( 'src/js/main.js', 'ac-main' );
 	}
 );
 
@@ -77,8 +78,8 @@ add_filter(
 		}
 
 		// Attention : pas de url() relative dans le SCSS (les polices passent par theme.json).
-		$relatif = substr( strtok( $href, '?' ), strlen( AC_THEME_URI . '/dist/' ) );
-		$chemin  = AC_THEME_DIR . '/dist/' . $relatif;
+		$relatif = substr( strtok( $href, '?' ), strlen( COUDERC_THEME_URI . '/dist/' ) );
+		$chemin  = COUDERC_THEME_DIR . '/dist/' . $relatif;
 
 		if ( str_contains( $relatif, '..' ) || ! is_readable( $chemin ) || filesize( $chemin ) > 20 * KB_IN_BYTES ) {
 			return $balise;

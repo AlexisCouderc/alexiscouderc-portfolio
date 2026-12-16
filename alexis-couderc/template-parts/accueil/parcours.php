@@ -7,14 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$experiences = (array) ac_accueil( 'parcours' );
+$experiences = (array) couderc_accueil( 'parcours' );
 if ( ! array_filter( $experiences ) ) {
 	return;
 }
 ?>
 <section id="parcours" class="section section--parcours" aria-labelledby="parcours-titre">
 	<div class="conteneur conteneur--etroit">
-		<h2 id="parcours-titre" class="section__titre"><?php echo esc_html( (string) ac_accueil( 'titre_parcours' ) ); ?></h2>
+		<h2 id="parcours-titre" class="section__titre"><?php echo esc_html( (string) couderc_accueil( 'titre_parcours' ) ); ?></h2>
 
 		<ol class="frise" role="list">
 			<?php foreach ( $experiences as $experience ) : ?>
@@ -22,7 +22,7 @@ if ( ! array_filter( $experiences ) ) {
 					<p class="frise__dates"><?php echo esc_html( $experience['dates'] ?? '' ); ?></p>
 					<h3 class="frise__entreprise">
 						<?php if ( ! empty( $experience['lien'] ) ) : ?>
-							<?php ac_lien_externe( $experience['lien'], $experience['entreprise'] ?? '' ); ?>
+							<?php couderc_lien_externe( $experience['lien'], $experience['entreprise'] ?? '' ); ?>
 						<?php else : ?>
 							<?php echo esc_html( $experience['entreprise'] ?? '' ); ?>
 						<?php endif; ?>

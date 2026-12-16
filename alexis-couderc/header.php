@@ -25,7 +25,7 @@ $ancre = is_front_page() ? '' : home_url( '/' );
 <header class="entete-site">
 	<div class="conteneur entete-site__inner">
 		<a class="entete-site__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>>
-			<?php echo esc_html( ac_accueil( 'nom' ) ? ac_accueil( 'nom' ) : get_bloginfo( 'name' ) ); ?>
+			<?php echo esc_html( couderc_accueil( 'nom' ) ? couderc_accueil( 'nom' ) : get_bloginfo( 'name' ) ); ?>
 		</a>
 
 		<nav class="nav-principale" aria-label="<?php esc_attr_e( 'Menu principal', 'alexis-couderc' ); ?>">
@@ -48,8 +48,8 @@ $ancre = is_front_page() ? '' : home_url( '/' );
 					'contact'      => __( 'Contact', 'alexis-couderc' ),
 				);
 				echo '<ul class="nav-principale__liste">';
-				foreach ( $liens as $id => $libelle ) {
-					printf( '<li><a href="%s#%s">%s</a></li>', esc_url( $ancre ), esc_attr( $id ), esc_html( $libelle ) );
+				foreach ( $liens as $section => $libelle ) {
+					printf( '<li><a href="%s#%s">%s</a></li>', esc_url( $ancre ), esc_attr( $section ), esc_html( $libelle ) );
 				}
 				echo '</ul>';
 			}

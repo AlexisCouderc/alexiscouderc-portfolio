@@ -71,7 +71,8 @@ et les réalisations de départ. Le site est conservé entre deux lancements ;
 2. Sur GitHub, créer les environnements `preproduction` et `production` avec les secrets
    `SSH_KEY`, `SSH_HOST`, `SSH_USER`, `SSH_KNOWN_HOSTS` et `THEME_PATH`
    (ex. `/home/compte/www/wp-content/themes/alexis-couderc`).
-3. Push sur `develop` : pré-production. Push sur `main` : production.
+3. Créer la variable de dépôt `DEPLOIEMENT_ACTIF` = `true` (Settings > Secrets and variables > Actions).
+4. Push sur `develop` : pré-production. Push sur `main` : production.
 
 Aucun identifiant n'est dans le dépôt.
 

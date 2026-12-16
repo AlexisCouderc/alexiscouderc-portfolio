@@ -13,23 +13,23 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Titre SEO de la page courante (champ « Titre pour Google » s'il est rempli).
  */
-function ac_seo_titre(): string {
-	$titre = is_singular() ? (string) ac_champ( 'seo_titre' ) : '';
+function couderc_seo_titre(): string {
+	$titre = is_singular() ? (string) couderc_champ( 'seo_titre' ) : '';
 	return $titre ? $titre : wp_get_document_title();
 }
 
 /**
  * Description de la page courante.
  */
-function ac_seo_description(): string {
+function couderc_seo_description(): string {
 	if ( ! is_singular() ) {
 		return get_bloginfo( 'description' );
 	}
 
-	$description = (string) ac_champ( 'seo_description' );
+	$description = (string) couderc_champ( 'seo_description' );
 
 	if ( ! $description && is_singular( 'realisation' ) ) {
-		$description = (string) ac_champ( 'resume' );
+		$description = (string) couderc_champ( 'resume' );
 	}
 	if ( ! $description ) {
 		$description = get_bloginfo( 'description' );
@@ -41,14 +41,14 @@ function ac_seo_description(): string {
 /**
  * Image de partage : champ de la page, sinon capture de la réalisation, sinon photo.
  */
-function ac_seo_image(): string {
-	$id = is_singular() ? (int) ac_champ( 'seo_image' ) : 0;
+function couderc_seo_image(): string {
+	$id = is_singular() ? (int) couderc_champ( 'seo_image' ) : 0;
 
 	if ( ! $id && is_singular( 'realisation' ) ) {
-		$id = (int) ac_champ( 'capture' );
+		$id = (int) couderc_champ( 'capture' );
 	}
 	if ( ! $id ) {
-		$id = (int) ac_accueil( 'photo' );
+		$id = (int) couderc_accueil( 'photo' );
 	}
 
 	return $id ? (string) wp_get_attachment_image_url( $id, 'large' ) : '';
@@ -58,7 +58,7 @@ function ac_seo_image(): string {
 add_filter(
 	'pre_get_document_title',
 	function ( string $titre ) {
-		$personnalise = is_singular() ? (string) ac_champ( 'seo_titre' ) : '';
+		$personnalise = is_singular() ? (string) couderc_champ( 'seo_titre' ) : '';
 		return $personnalise ? $personnalise : $titre;
 	}
 );
@@ -69,9 +69,9 @@ add_filter( 'document_title_separator', fn() => '–' );
 add_action(
 	'wp_head',
 	function () {
-		$titre       = ac_seo_titre();
-		$description = ac_seo_description();
-		$image       = ac_seo_image();
+		$titre       = couderc_seo_titre();
+		$description = couderc_seo_description();
+		$image       = couderc_seo_image();
 		$url         = is_singular() ? (string) get_permalink() : home_url( '/' );
 
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
@@ -100,18 +100,18 @@ add_action(
 		$personne = array(
 			'@type'    => 'Person',
 			'@id'      => home_url( '/#personne' ),
-			'name'     => (string) ac_accueil( 'nom' ),
-			'jobTitle' => (string) ac_accueil( 'metier' ),
+			'name'     => (string) couderc_accueil( 'nom' ),
+			'jobTitle' => (string) couderc_accueil( 'metier' ),
 			'url'      => home_url( '/' ),
 			'address'  => array(
 				'@type'           => 'PostalAddress',
 				'addressLocality' => 'Toulouse',
 				'addressCountry'  => 'FR',
 			),
-			'sameAs'   => array_values( array_filter( array( (string) ac_accueil( 'linkedin' ) ) ) ),
+			'sameAs'   => array_values( array_filter( array( (string) couderc_accueil( 'linkedin' ) ) ) ),
 		);
 
-		$photo = (int) ac_accueil( 'photo' );
+		$photo = (int) couderc_accueil( 'photo' );
 		if ( $photo ) {
 			$personne['image'] = wp_get_attachment_image_url( $photo, 'medium_large' );
 		}
@@ -122,11 +122,11 @@ add_action(
 			$donnees = array(
 				'@type'       => 'CreativeWork',
 				'name'        => get_the_title(),
-				'url'         => (string) ac_champ( 'url' ),
-				'dateCreated' => (string) ac_champ( 'annee' ),
-				'keywords'    => implode( ', ', ac_technologies( get_the_ID() ) ),
+				'url'         => (string) couderc_champ( 'url' ),
+				'dateCreated' => (string) couderc_champ( 'annee' ),
+				'keywords'    => implode( ', ', couderc_technologies( get_the_ID() ) ),
 				'creator'     => array( '@id' => home_url( '/#personne' ) ),
-				'description' => ac_seo_description(),
+				'description' => couderc_seo_description(),
 			);
 		} else {
 			return;

@@ -7,14 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$loisir = (string) ac_accueil( 'loisir' );
+$loisir = (string) couderc_accueil( 'loisir' );
 ?>
 <footer class="pied-site">
 	<div class="conteneur pied-site__inner">
 		<p class="pied-site__copyright">
-			© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( ac_accueil( 'nom' ) ? ac_accueil( 'nom' ) : get_bloginfo( 'name' ) ) ); ?>
+			© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( couderc_accueil( 'nom' ) ? couderc_accueil( 'nom' ) : get_bloginfo( 'name' ) ) ); ?>
 			<?php if ( $loisir ) : ?>
-				<span class="pied-site__loisir"><?php ac_icone( 'maquette' ); ?><?php echo esc_html( $loisir ); ?></span>
+				<span class="pied-site__loisir"><?php couderc_icone( 'maquette' ); ?><?php echo esc_html( $loisir ); ?></span>
 			<?php endif; ?>
 		</p>
 

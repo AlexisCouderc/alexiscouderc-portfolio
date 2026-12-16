@@ -7,19 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$photo = (int) ac_accueil( 'photo' );
-$cv    = (int) ac_accueil( 'cv' );
+$photo = (int) couderc_accueil( 'photo' );
+$cv    = (int) couderc_accueil( 'cv' );
 ?>
 <section class="hero" aria-labelledby="hero-titre">
 	<div class="conteneur hero__inner">
 		<div class="hero__texte">
 			<h1 id="hero-titre" class="hero__titre">
-				<?php echo esc_html( (string) ac_accueil( 'nom' ) ); ?>
-				<span class="hero__metier"><?php echo esc_html( (string) ac_accueil( 'metier' ) ); ?></span>
+				<?php echo esc_html( (string) couderc_accueil( 'nom' ) ); ?>
+				<span class="hero__metier"><?php echo esc_html( (string) couderc_accueil( 'metier' ) ); ?></span>
 			</h1>
 
-			<?php if ( ac_accueil( 'accroche' ) ) : ?>
-				<p class="hero__accroche"><?php echo esc_html( (string) ac_accueil( 'accroche' ) ); ?></p>
+			<?php if ( couderc_accueil( 'accroche' ) ) : ?>
+				<p class="hero__accroche"><?php echo esc_html( (string) couderc_accueil( 'accroche' ) ); ?></p>
 			<?php endif; ?>
 
 			<div class="hero__actions">
@@ -31,7 +31,7 @@ $cv    = (int) ac_accueil( 'cv' );
 					$poids = size_format( (int) filesize( (string) get_attached_file( $cv ) ) );
 					?>
 					<a class="bouton bouton--contour" href="<?php echo esc_url( (string) wp_get_attachment_url( $cv ) ); ?>" download>
-						<?php ac_icone( 'telecharger' ); ?>
+						<?php couderc_icone( 'telecharger' ); ?>
 						<?php esc_html_e( 'Télécharger mon CV', 'alexis-couderc' ); ?>
 						<span class="bouton__info">(<?php echo esc_html( 'PDF, ' . $poids ); ?>)</span>
 					</a>
