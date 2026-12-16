@@ -1,0 +1,58 @@
+@use '../variables' as *;
+
+.entete-site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgb(45 59 77 / 0.08);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 0.9rem;
+  }
+
+  &__logo {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+}
+
+.nav-principale__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--wp--preset--font-size--petit);
+
+  a {
+    display: inline-block;
+    padding-block: 0.4rem; // Zone cliquable confortable sur mobile.
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Connecté, la barre d'administration WordPress occupe le haut de l'écran.
+.admin-bar .entete-site {
+  top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+// Sous 600 px, la barre d'admin défile avec la page : pas de décalage.
+@media (max-width: 600px) {
+  .admin-bar .entete-site {
+    top: 0;
+  }
+}

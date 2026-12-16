@@ -1,0 +1,21 @@
+{
+  "name": "alexiscouderc-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine d'Alexis Couderc : thème WordPress sur mesure (theme.json, SCF, Vite + SCSS).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build",
+    "format": "prettier --write \"alexis-couderc/src/**/*.{scss,js}\" \"*.{json,md}\"",
+    "lint": "prettier --check \"alexis-couderc/src/**/*.{scss,js}\"",
+    "wp": "wp-playground-cli start --path=./alexis-couderc --blueprint=./config/setup/blueprint.json --mount=./config/setup:/wordpress/wp-content/setup --port=8888",
+    "wp:reset": "npm run wp -- --reset"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "^3.1.71",
+    "prettier": "^3.6.0",
+    "sass-embedded": "^1.109.0",
+    "vite": "^8.4.4"
+  }
+}

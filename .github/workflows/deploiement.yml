@@ -1,0 +1,47 @@
+# Déploiement du thème par SSH (rsync) :
+# - push sur « develop » → pré-production ;
+# - push sur « main »    → production (environnement GitHub protégé : validation manuelle possible).
+#
+# Seul le dossier du thème compilé est envoyé : WordPress, les extensions et
+# les médias sont gérés sur le serveur. Secrets à créer dans chaque environnement
+# GitHub (Settings > Environments) : SSH_KEY, SSH_HOST, SSH_USER, SSH_KNOWN_HOSTS, THEME_PATH.
+name: Déploiement
+
+on:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'preproduction' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Clé SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploiement
+          chmod 600 ~/.ssh/id_deploiement
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Envoi du thème (rsync)
+        run: |
+          rsync -az --delete \
+            --exclude-from=config/deploy/rsync-exclude.txt \
+            -e "ssh -i ~/.ssh/id_deploiement" \
+            alexis-couderc/ \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.THEME_PATH }}/"

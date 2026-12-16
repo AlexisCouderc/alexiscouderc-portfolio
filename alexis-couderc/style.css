@@ -1,0 +1,15 @@
+/*
+Theme Name: Alexis Couderc
+Theme URI: https://alexiscouderc.fr
+Author: Alexis Couderc
+Description: Thème sur mesure du site vitrine d'Alexis Couderc, développeur WordPress. Gabarits PHP, theme.json, contenus gérés avec Secure Custom Fields, styles SCSS compilés par Vite.
+Version: 1.0.0
+Requires at least: 6.8
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: alexis-couderc
+
+Les styles du site sont dans src/scss/ et compilés dans dist/ (npm run build).
+Ce fichier sert seulement à déclarer le thème à WordPress.
+*/

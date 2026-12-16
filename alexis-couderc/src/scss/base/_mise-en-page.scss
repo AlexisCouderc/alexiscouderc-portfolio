@@ -1,0 +1,66 @@
+@use '../variables' as *;
+
+.conteneur {
+  width: min(100% - 2.5rem, var(--wp--style--global--wide-size, 72rem));
+  margin-inline: auto;
+
+  &--etroit {
+    width: min(100% - 2.5rem, var(--wp--style--global--content-size, 44rem));
+  }
+}
+
+.section {
+  padding-block: var(--espace-section);
+
+  &__titre {
+    font-size: var(--wp--preset--font-size--titre);
+    position: relative;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+
+    // Petit trait orange sous les titres de section.
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 3rem;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--orange);
+    }
+  }
+
+  &__intro {
+    max-width: 44rem;
+    color: var(--gris);
+    font-size: var(--wp--preset--font-size--grand);
+    margin-block: 0 2.5rem;
+  }
+}
+
+// Une section sur deux sur fond crème, pour rythmer la page longue.
+.section--realisations,
+.section--parcours {
+  background: var(--creme);
+}
+
+.texte-riche {
+  > * + * {
+    margin-top: 1em;
+  }
+
+  h2 {
+    font-size: var(--wp--preset--font-size--grand);
+    margin-top: 2em;
+  }
+
+  a {
+    color: var(--orange-texte);
+  }
+}
+
+.fil-ariane {
+  margin-block: 0 1.5rem;
+  font-size: var(--wp--preset--font-size--petit);
+}

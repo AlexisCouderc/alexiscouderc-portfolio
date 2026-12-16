@@ -1,0 +1,10 @@
+// Variables SCSS : seulement ce que le CSS ne sait pas faire (points de rupture).
+// Couleurs, polices et tailles viennent de theme.json (variables --wp--preset--*).
+$bp-tablette: 40rem;
+$bp-bureau: 64rem;
+
+@mixin des($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}

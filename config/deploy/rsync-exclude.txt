@@ -1,0 +1,4 @@
+# Fichiers du thème qui ne partent pas sur le serveur (sources, outils).
+src/
+node_modules/
+.DS_Store

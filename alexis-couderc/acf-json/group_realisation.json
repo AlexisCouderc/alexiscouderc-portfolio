@@ -1,0 +1,206 @@
+{
+    "key": "group_realisation",
+    "title": "Fiche de la réalisation",
+    "fields": [
+        {
+            "key": "field_realisation_client",
+            "label": "Client",
+            "name": "client",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_realisation_annee",
+            "label": "Année",
+            "name": "annee",
+            "aria_label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 25,
+                "class": "",
+                "id": ""
+            },
+            "min": 2015,
+            "max": 2100
+        },
+        {
+            "key": "field_realisation_role",
+            "label": "Mon rôle",
+            "name": "role",
+            "aria_label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 25,
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "complet": "Développement complet",
+                "front": "Développement front-end",
+                "accessibilite": "Accessibilité (RGAA)"
+            },
+            "default_value": "complet",
+            "return_format": "value",
+            "ui": 0,
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_realisation_entreprise",
+            "label": "Réalisé chez",
+            "name": "entreprise",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Affiché « Réalisé chez … » sur la carte.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Objectif Papillon"
+        },
+        {
+            "key": "field_realisation_version",
+            "label": "Mention de version",
+            "name": "version",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Ex. : « Version de 2022, refaite depuis ». Laisser vide si le site est toujours celui livré.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_realisation_url",
+            "label": "Adresse du site",
+            "name": "url",
+            "aria_label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_realisation_afficher_lien",
+            "label": "Afficher le lien vers le site",
+            "name": "afficher_lien",
+            "aria_label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "default_value": 1,
+            "ui": 1
+        },
+        {
+            "key": "field_realisation_resume",
+            "label": "Résumé (carte)",
+            "name": "resume",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "Une phrase : ce que j’ai fait.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "new_lines": "",
+            "rows": 2
+        },
+        {
+            "key": "field_realisation_capture",
+            "label": "Capture ordinateur",
+            "name": "capture",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "Seulement si le site en ligne correspond à mon travail. 1600 × 1000 px.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        },
+        {
+            "key": "field_realisation_capture_mobile",
+            "label": "Capture mobile",
+            "name": "capture_mobile",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "390 × 780 px environ.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "realisation"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "featured_image"
+    ],
+    "active": true,
+    "description": "Le texte principal (contexte, ce que j’ai fait) sert à la page détail : laisser vide pour ne pas créer de page détail.",
+    "show_in_rest": 0,
+    "modified": 1797454983
+}

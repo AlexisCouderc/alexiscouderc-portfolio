@@ -1,0 +1,46 @@
+.pied-site {
+  background: var(--bleu);
+  color: #fff;
+  padding-block: 2rem;
+  font-size: var(--wp--preset--font-size--petit);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  &__copyright {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  // Clin d'œil au modélisme.
+  &__loisir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffd2b5;
+
+    .icone {
+      color: var(--orange);
+    }
+  }
+
+  &__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :focus-visible {
+    outline-color: var(--orange);
+  }
+}

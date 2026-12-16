@@ -1,0 +1,85 @@
+{
+    "key": "group_seo",
+    "title": "Référencement et partage",
+    "fields": [
+        {
+            "key": "field_seo_seo_titre",
+            "label": "Titre pour Google",
+            "name": "seo_titre",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Laisser vide pour utiliser le titre de la page. 60 caractères maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 70
+        },
+        {
+            "key": "field_seo_seo_description",
+            "label": "Description pour Google",
+            "name": "seo_description",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "150 caractères environ.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "new_lines": "",
+            "rows": 2,
+            "maxlength": 170
+        },
+        {
+            "key": "field_seo_seo_image",
+            "label": "Image de partage (LinkedIn)",
+            "name": "seo_image",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "1200 × 630 px. Par défaut : la photo de l’accueil.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "realisation"
+            }
+        ]
+    ],
+    "menu_order": 2,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Title, meta description et Open Graph.",
+    "show_in_rest": 0,
+    "modified": 1797454983
+}

@@ -1,0 +1,51 @@
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; // 44 px : cible tactile minimale.
+  padding: 0.7rem 1.35rem;
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--bleu); // Contraste bleu sur orange : 5,3:1.
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background: #ffa56b;
+    border-color: #ffa56b;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  &--contour {
+    background: transparent;
+    border-color: currentColor;
+
+    &:hover {
+      background: var(--bleu);
+      border-color: var(--bleu);
+      color: #fff;
+    }
+  }
+
+  &__info {
+    font-weight: 400;
+    font-size: 0.85em;
+  }
+}
+
+.lien-fleche {
+  font-weight: 600;
+  color: var(--orange-texte);
+
+  &::after {
+    content: ' →';
+  }
+}

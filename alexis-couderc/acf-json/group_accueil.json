@@ -1,0 +1,570 @@
+{
+    "key": "group_accueil",
+    "title": "Contenu de l'accueil",
+    "fields": [
+        {
+            "key": "field_accueil_onglet_en_t_te",
+            "label": "En-tête",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_nom",
+            "label": "Nom",
+            "name": "nom",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Alexis Couderc"
+        },
+        {
+            "key": "field_accueil_metier",
+            "label": "Titre (métier)",
+            "name": "metier",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": 50,
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Développeur WordPress full stack"
+        },
+        {
+            "key": "field_accueil_accroche",
+            "label": "Accroche",
+            "name": "accroche",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "Une ligne sous le titre.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "PHP, WooCommerce · 6 ans d’expérience · Toulouse"
+        },
+        {
+            "key": "field_accueil_photo",
+            "label": "Photo",
+            "name": "photo",
+            "aria_label": "",
+            "type": "image",
+            "instructions": "Format carré conseillé, 800 × 800 px minimum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif"
+        },
+        {
+            "key": "field_accueil_cv",
+            "label": "CV (PDF)",
+            "name": "cv",
+            "aria_label": "",
+            "type": "file",
+            "instructions": "Proposé au téléchargement par le bouton de l’en-tête.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "mime_types": "pdf"
+        },
+        {
+            "key": "field_accueil_onglet_profil",
+            "label": "Profil",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_titre_profil",
+            "label": "Titre de la section",
+            "name": "titre_profil",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Profil"
+        },
+        {
+            "key": "field_accueil_profil",
+            "label": "Profil",
+            "name": "profil",
+            "aria_label": "",
+            "type": "wysiwyg",
+            "instructions": "Trois phrases, comme sur le CV.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 1
+        },
+        {
+            "key": "field_accueil_onglet_r_alisations",
+            "label": "Réalisations",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_titre_realisations",
+            "label": "Titre de la section",
+            "name": "titre_realisations",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Réalisations"
+        },
+        {
+            "key": "field_accueil_intro_realisations",
+            "label": "Introduction",
+            "name": "intro_realisations",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "Les réalisations elles-mêmes se gèrent dans le menu « Réalisations ».",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "new_lines": "",
+            "rows": 3
+        },
+        {
+            "key": "field_accueil_onglet_comp_tences",
+            "label": "Compétences",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_titre_competences",
+            "label": "Titre de la section",
+            "name": "titre_competences",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Compétences"
+        },
+        {
+            "key": "field_accueil_competences",
+            "label": "Catégories de compétences",
+            "name": "competences",
+            "aria_label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Ajouter une catégorie",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_accueil_competences_categorie",
+                    "label": "Catégorie",
+                    "name": "categorie",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_competences_elements",
+                    "label": "Compétences",
+                    "name": "elements",
+                    "aria_label": "",
+                    "type": "textarea",
+                    "instructions": "Une compétence par ligne.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "new_lines": "",
+                    "rows": 5
+                }
+            ]
+        },
+        {
+            "key": "field_accueil_onglet_parcours",
+            "label": "Parcours",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_titre_parcours",
+            "label": "Titre de la section",
+            "name": "titre_parcours",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Parcours"
+        },
+        {
+            "key": "field_accueil_parcours",
+            "label": "Expériences",
+            "name": "parcours",
+            "aria_label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Ajouter une expérience",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_accueil_parcours_entreprise",
+                    "label": "Entreprise",
+                    "name": "entreprise",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 50,
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_parcours_poste",
+                    "label": "Poste",
+                    "name": "poste",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 50,
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_parcours_dates",
+                    "label": "Dates",
+                    "name": "dates",
+                    "aria_label": "",
+                    "type": "text",
+                    "instructions": "Ex. : 2019 – 2025",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 50,
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_parcours_lien",
+                    "label": "Site de l’entreprise",
+                    "name": "lien",
+                    "aria_label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": 50,
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_accueil_parcours_description",
+                    "label": "En une ligne",
+                    "name": "description",
+                    "aria_label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "new_lines": "",
+                    "rows": 2
+                }
+            ]
+        },
+        {
+            "key": "field_accueil_onglet_contact",
+            "label": "Contact",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_titre_contact",
+            "label": "Titre de la section",
+            "name": "titre_contact",
+            "aria_label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Contact"
+        },
+        {
+            "key": "field_accueil_texte_contact",
+            "label": "Texte",
+            "name": "texte_contact",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "new_lines": "",
+            "rows": 3,
+            "default_value": "Un poste, une mission, une question ? Écrivez-moi."
+        },
+        {
+            "key": "field_accueil_email",
+            "label": "Adresse e-mail",
+            "name": "email",
+            "aria_label": "",
+            "type": "email",
+            "instructions": "Affichée sur le site (protégée contre les robots).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_accueil_linkedin",
+            "label": "Profil LinkedIn",
+            "name": "linkedin",
+            "aria_label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_accueil_onglet_clin_d_il",
+            "label": "Clin d’œil",
+            "name": "",
+            "aria_label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_accueil_loisir",
+            "label": "Loisir",
+            "name": "loisir",
+            "aria_label": "",
+            "type": "textarea",
+            "instructions": "Petite phrase en pied de page (le modélisme). Laisser vide pour ne rien afficher.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "new_lines": "",
+            "rows": 2
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "featured_image",
+        "author"
+    ],
+    "active": true,
+    "description": "Tous les textes de la page d’accueil.",
+    "show_in_rest": 0,
+    "modified": 1797454983
+}

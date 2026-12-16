@@ -1,0 +1,27 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "setSiteLanguage", "language": "fr_FR" },
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "secure-custom-fields" },
+      "options": { "activate": true }
+    },
+    { "step": "activateTheme", "themeFolderName": "alexis-couderc" },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Alexis Couderc",
+        "blogdescription": "Développeur WordPress full stack à Toulouse : PHP, WooCommerce, accessibilité. Réalisations, parcours et contact.",
+        "timezone_string": "Europe/Paris",
+        "date_format": "j F Y",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    { "step": "wp-cli", "command": "wp rewrite flush" },
+    { "step": "wp-cli", "command": "wp eval-file wp-content/setup/donnees.php" }
+  ]
+}

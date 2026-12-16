@@ -1,0 +1,22 @@
+@use '../variables' as *;
+
+.grille-competences {
+  display: grid;
+  gap: 2rem;
+
+  @include des($bp-tablette) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include des($bp-bureau) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.competence__titre {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gris);
+  margin-bottom: 0.9rem;
+}

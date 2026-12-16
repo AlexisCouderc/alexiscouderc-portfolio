@@ -1,0 +1,31 @@
+# Vérifications à chaque push et pull request : PHP (syntaxe + normes WordPress), styles, build.
+name: Vérifications
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer, cs2pr
+
+      - name: Normes WordPress (PHPCS)
+        run: |
+          composer install --no-interaction --no-progress
+          vendor/bin/phpcs -q --report=checkstyle | cs2pr
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
