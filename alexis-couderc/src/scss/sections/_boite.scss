@@ -138,6 +138,7 @@
     width: min(70%, 30rem);
     height: clamp(4rem, 9vw, 5.5rem);
     pointer-events: none;
+    container-type: inline-size; // Parallaxe mesurée en largeur du groupe (cqw).
 
     i {
       position: absolute;
@@ -188,6 +189,7 @@
   }
 
   &__photo {
+    overflow: hidden; // L'image zoomée pendant l'ouverture reste dans sa fenêtre.
     min-height: 16rem;
     border-bottom: 8px solid var(--jaune);
     background: var(--plastique);
@@ -234,5 +236,159 @@
       margin: 0;
       text-align: right;
     }
+  }
+}
+
+// Ouverture de la boîte, une seule fois au chargement (environ 1 s, CSS seul : la page
+// reste lisible sans JavaScript). Le grade est tamponné, le nom sort de la boîte, les
+// plaques glissent et se clipsent l'une après l'autre, la photo apparaît dans sa fenêtre.
+@media (prefers-reduced-motion: no-preference) {
+  .boite {
+    &__grade {
+      animation: boite-tampon 0.35s var(--sortie) 0.1s both;
+    }
+
+    &__tranche-texte {
+      animation: boite-fondu 0.5s ease-out 0.25s both;
+    }
+
+    &__bandeau li {
+      animation: boite-glisse 0.45s var(--sortie) both;
+
+      @for $i from 1 through 4 {
+        &:nth-child(#{$i}) {
+          animation-delay: 0.05s + 0.06s * $i;
+        }
+      }
+    }
+
+    // Le titre se dévoile par le bas, comme une pièce qu'on sort de la boîte.
+    &__titre {
+      animation: boite-sortie 0.7s var(--sortie) 0.15s both;
+    }
+
+    &__metier {
+      animation: boite-sortie 0.6s var(--sortie) 0.32s both;
+    }
+
+    &__accroche {
+      animation: boite-monte 0.5s var(--sortie) 0.45s both;
+    }
+
+    &__actions {
+      animation: boite-monte 0.5s var(--sortie) 0.52s both;
+    }
+
+    // Plaques : jaune, rouge puis bleue, chacune glisse depuis la droite et se cale.
+    // Au départ, elles sont groupées à droite de la boîte ; au défilement (parallaxe horizontale),
+    // elles glissent vers la gauche jusqu’à leur place : la jaune plus vite que la rouge, la rouge
+    // plus vite que la bleue (trois épaisseurs). Départ : les trois plaques côte à côte, près du bord droit.
+    // Navigateurs sans animations liées au défilement : plaques fixes.
+    &__plaques i {
+      animation: boite-plaque 0.55s var(--sortie) both;
+
+      @supports (animation-timeline: scroll()) {
+        animation:
+          boite-plaque 0.55s var(--sortie) both,
+          boite-parallaxe linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range:
+          normal,
+          0 70vh;
+      }
+
+      &:nth-child(3) {
+        --decalage: 36cqw;
+
+        animation-delay: 0.3s, 0s;
+      }
+
+      &:nth-child(2) {
+        --decalage: 32cqw;
+
+        animation-delay: 0.4s, 0s;
+      }
+
+      &:nth-child(1) {
+        --decalage: 28cqw;
+
+        animation-delay: 0.5s, 0s;
+      }
+    }
+
+    &__image {
+      animation: boite-fenetre 0.8s var(--sortie) 0.05s both;
+    }
+  }
+}
+
+// Mouvement réduit : un simple fondu, sans déplacement.
+@media (prefers-reduced-motion: reduce) {
+  .boite__face,
+  .boite__cote {
+    animation: boite-fondu 0.3s ease-out both;
+  }
+}
+
+@keyframes boite-tampon {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    rotate: -8deg;
+  }
+}
+
+@keyframes boite-fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes boite-glisse {
+  from {
+    opacity: 0;
+    translate: -0.75rem 0;
+  }
+}
+
+@keyframes boite-sortie {
+  from {
+    clip-path: inset(-0.1em -0.1em 100% -0.1em);
+    translate: 0 0.35em;
+  }
+
+  to {
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em); // Marges : lettres et jambages entiers.
+  }
+}
+
+@keyframes boite-monte {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes boite-plaque {
+  from {
+    translate: 110% 0;
+  }
+}
+
+// « transform » et non « translate » : se cumule avec l'entrée des plaques.
+@keyframes boite-parallaxe {
+  from {
+    transform: translateX(var(--decalage));
+  }
+}
+
+@keyframes boite-fenetre {
+  from {
+    clip-path: inset(0 0 100% 0);
+    scale: 1.08;
+  }
+
+  to {
+    clip-path: inset(0);
   }
 }

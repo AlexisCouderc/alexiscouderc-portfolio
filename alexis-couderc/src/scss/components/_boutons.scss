@@ -15,7 +15,10 @@
   text-decoration: none;
   transition:
     background-color 0.15s,
-    box-shadow 0.15s;
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.1s,
+    translate 0.1s;
 
   &:hover {
     background: #a91b24;
@@ -26,6 +29,10 @@
   // Enfoncé : l'arête disparaît, comme une pièce qu'on clipse.
   &:active {
     box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.22);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 2px;
+    }
   }
 
   &--contour {
@@ -53,6 +60,17 @@
   color: var(--bleu);
 
   &::after {
-    content: ' →' / '';
+    content: '→' / '';
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: translate 0.2s var(--sortie);
+  }
+
+  // La flèche avance un peu : le lien mène ailleurs.
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover::after,
+    &:focus-visible::after {
+      translate: 0.25em 0;
+    }
   }
 }

@@ -20,17 +20,18 @@
   color-scheme: light;
 }
 
+// Mouvement réduit : pas de défilement animé. Les déplacements (ouverture de la boîte,
+// cartes, boutons) ne sont écrits que sous « no-preference » ; il ne reste ici que des
+// fondus et des changements de couleur (RGAA 13.8).
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
   }
+}
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+// Courbe commune : arrivée franche qui ralentit, sans rebond.
+:root {
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
